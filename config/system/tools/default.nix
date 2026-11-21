@@ -4,6 +4,7 @@
 
 {
     environment.systemPackages = with pkgs; [
+        dotnet-sdk_10
         btop
         exiftool
         gh
