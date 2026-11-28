@@ -91,6 +91,8 @@
                 root = "${config.homelab.system.devices.data.mountPoint}/torrents";
                 user = "torrent";
                 group = config.homelab.service.servarr.group;
+                # Whitelist IPv6 loopback too; `localhost` resolves to ::1 first
+                settings.Preferences.WebUI.AuthSubnetWhitelist = "127.0.0.1/32, ::1/128";
             };
 
             syncthing = {
