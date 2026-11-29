@@ -200,6 +200,10 @@ in
 
         # beets
         (lib.mkIf cfg.beets.enable (let
+            # pygobject3 lets GStreamer-based decoding (audioread) work instead of failing with "No module named gi"
+            beets = pkgs.beets.overridePythonAttrs (old: {
+                dependencies = (old.dependencies or [ ]) ++ [ pkgs.python3Packages.pygobject3 ];
+            });
             beetsConfig = pkgs.writeText "beets-config.yaml" ''
               directory: ${cfg.libraryDir}
               library: /var/lib/beets/library.db
@@ -228,7 +232,7 @@ in
             environment.systemPackages = [
                 (pkgs.writeShellScriptBin "beet" ''
                     exec sudo -u ${cfg.user} env BEETSDIR=/var/lib/beets \
-                        ${pkgs.beets}/bin/beet -c ${beetsConfig} "$@"
+                        ${beets}/bin/beet -c ${beetsConfig} "$@"
                 '')
             ];
         }))
