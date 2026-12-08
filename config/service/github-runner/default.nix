@@ -82,7 +82,9 @@ in
             # sccache needs identical source paths across runners; HOME differs and is wiped on start
             extraEnvironment = lib.mkIf cfg.rustCache.enable {
                 CARGO_HOME = "${cfg.rustCache.directory}/cargo";
-                RUSTC_WRAPPER = lib.getExe pkgs.sccache;
+                RUSTC_WRAPPER = "${pkgs.writeShellScript "sccache" ''
+                    exec env -u RUNNER_TRACKING_ID ${lib.getExe pkgs.sccache} "$@"
+                ''}";
                 SCCACHE_DIR = "${cfg.rustCache.directory}/sccache";
                 SCCACHE_CACHE_SIZE = cfg.rustCache.size;
                 # Incremental builds are uncacheable
