@@ -9,7 +9,6 @@
         exiftool
         gh
         git
-        herdr
         pciutils
         vim
     ];

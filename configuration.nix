@@ -19,6 +19,8 @@
                 };
             };
 
+            envfs.enable = true;
+
             superuser = {
                 hashedPasswordFile = "${inputs.secrets}/passwd.hash";
             };
@@ -169,6 +171,8 @@
             };
 
             t3code.enable = true;
+
+            herdr.enable = true;
 
             vm = {
                 enable = true;
