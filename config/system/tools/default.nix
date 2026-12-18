@@ -15,5 +15,8 @@
 
     environment.variables.EDITOR = "vim";
 
+    # Put ~/.local/bin on PATH for manually installed binaries
+    environment.localBinInPath = true;
+
     programs.direnv.enable = true;
 }
