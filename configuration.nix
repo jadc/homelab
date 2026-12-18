@@ -21,6 +21,8 @@
 
             envfs.enable = true;
 
+            nix-ld.enable = true;
+
             superuser = {
                 hashedPasswordFile = "${inputs.secrets}/passwd.hash";
             };
