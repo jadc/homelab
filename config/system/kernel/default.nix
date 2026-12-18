@@ -117,10 +117,8 @@ in
                     # Specify PCI device IDs for VFIO passthrough
                     "vfio-pci.ids=${lib.concatStringsSep "," self.flags.vfio}"
                 ] ++ optionals self.flags.intel [
-                    # Enable kernel mode-setting for Intel graphics (required for hardware transcoding)
-                    "i915.modeset=1"
-                    # Enable GuC (Graphics microController) firmware for better GPU scheduling
-                    "i915.enable_guc=3"
+                    # Load HuC firmware (needed for low-power encoding); GuC submission is unsupported pre-Gen11
+                    "i915.enable_guc=2"
                     # Enable IOMMU functionality
                     "intel_iommu=on"
                     "iommu=pt"
