@@ -183,7 +183,7 @@
                     size = 32 * 512;
                     guest = "win11";
                 };
-                #wol = "win11";
+                wol = "win11";
             };
 
             telegram = {
