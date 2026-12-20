@@ -20,6 +20,7 @@
             };
 
             envfs.enable = true;
+            lumiere.enable = true;
 
             nix-ld.enable = true;
 

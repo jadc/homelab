@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "lumiere": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797633453,
+        "narHash": "sha256-t/5yfGtdVYSgYdZkRV7QrKgbmNT3viuk0eTYaJsTEuE=",
+        "owner": "aduverger",
+        "repo": "lumiere",
+        "rev": "9dc288e2003107ecff85bace1cf9128920e80571",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aduverger",
+        "repo": "lumiere",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -18,11 +34,11 @@
     },
     "pi": {
       "locked": {
-        "lastModified": 1797262921,
-        "narHash": "sha256-AX25f/NQwqVozk382/RaxT2offpilv9ToWmDQEdF1qE=",
+        "lastModified": 1797726349,
+        "narHash": "sha256-FchC4m+Tr2XRMZibY+1E4X67CbE3JbciZg45/rSbUXQ=",
         "owner": "jadc",
         "repo": "pi",
-        "rev": "fd849b20791a29d5e4f6db51576a5aa3bac8f804",
+        "rev": "1b803f473509a2450d21f1ccd6eaee1248f894e7",
         "type": "github"
       },
       "original": {
@@ -33,6 +49,7 @@
     },
     "root": {
       "inputs": {
+        "lumiere": "lumiere",
         "nixpkgs": "nixpkgs",
         "pi": "pi",
         "secrets": "secrets"

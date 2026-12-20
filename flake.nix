@@ -6,6 +6,11 @@
             url = "github:jadc/pi";
         };
 
+        lumiere = {
+            url = "github:aduverger/lumiere";
+            flake = false;
+        };
+
         secrets = {
             url = "git+ssh://git@github.com/jadc/homelab-secrets";
             flake = false;
