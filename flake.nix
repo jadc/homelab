@@ -11,6 +11,11 @@
             flake = false;
         };
 
+        rex = {
+            url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         secrets = {
             url = "git+ssh://git@github.com/jadc/homelab-secrets";
             flake = false;

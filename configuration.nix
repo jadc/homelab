@@ -161,6 +161,11 @@
             };
 
             k3s.enable = true;
+            rex = {
+                enable = true;
+                port = 8000;
+                user = "root";
+            };
 
             github-runner = {
                 enable = true;
