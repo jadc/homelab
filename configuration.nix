@@ -173,10 +173,6 @@
                 };
             };
 
-            t3code.enable = true;
-
-            herdr.enable = true;
-
             vm = {
                 enable = true;
                 hugepages = {
