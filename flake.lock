@@ -3,11 +3,11 @@
     "lumiere": {
       "flake": false,
       "locked": {
-        "lastModified": 1797884631,
-        "narHash": "sha256-lRF+zWm3btgpNZbeVCDRbHOBHC9yudB9nj1rLEgldBg=",
+        "lastModified": 1797893482,
+        "narHash": "sha256-xI2qQ0idcp7G2KLDS36lFthc9Is4r78qnwjMPF8Byx0=",
         "owner": "aduverger",
         "repo": "lumiere",
-        "rev": "6c7f537f9311c89629dfc9a6966381e9577abebe",
+        "rev": "dc01d111d0824f80a5b30691c42cde30acf70eff",
         "type": "github"
       },
       "original": {

@@ -25,7 +25,14 @@ in
         port = mkOption {
             type = types.port;
             default = 8080;
-            description = "Port on which Rex listens";
+            description = "TCP port on which Rex listens for remote apps";
+        };
+
+        allow = mkOption {
+            type = types.listOf types.str;
+            default = [];
+            example = [ "192.168.1.0/24" "fd00::/64" ];
+            description = "Networks (CIDR) allowed to connect without logging in";
         };
     };
 
@@ -44,14 +51,16 @@ in
             user = cfg.user;
             group = cfg.group;
 
-            # Listen on TCP instead of the default Unix socket
-            socketPath = null;
-            listenAddress = "0.0.0.0";
-            port = cfg.port;
-            openFirewall = true;
+            # Use the default Unix socket
+            extraListen = [ "0.0.0.0:${toString cfg.port}" ];
 
             # Required for plain TCP; clients get full access without logging in
             allowAnonymous = true;
         };
+
+        # Accept the port only from allowed networks
+        networking.firewall.extraCommands = lib.concatMapStrings (source: ''
+            ${if lib.hasInfix ":" source then "ip6tables" else "iptables"} -A nixos-fw -p tcp --dport ${toString cfg.port} -s ${source} -j nixos-fw-accept
+        '') cfg.allow;
     };
 }

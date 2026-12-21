@@ -165,6 +165,11 @@
                 enable = true;
                 port = 8000;
                 user = "root";
+                allow = let wg = config.homelab.service.wireguard; in [
+                    "10.10.10.0/24"
+                    "${wg.ipv4Prefix}.0/24"
+                    "${wg.ipv6Prefix}::/64"
+                ];
             };
 
             github-runner = {

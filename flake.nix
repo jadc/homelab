@@ -2,6 +2,11 @@
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+        secrets = {
+            url = "git+ssh://git@github.com/jadc/homelab-secrets";
+            flake = false;
+        };
+
         pi = {
             url = "github:jadc/pi";
         };
@@ -14,11 +19,6 @@
         rex = {
             url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
             inputs.nixpkgs.follows = "nixpkgs";
-        };
-
-        secrets = {
-            url = "git+ssh://git@github.com/jadc/homelab-secrets";
-            flake = false;
         };
     };
 
