@@ -3,11 +3,11 @@
     "lumiere": {
       "flake": false,
       "locked": {
-        "lastModified": 1797893482,
-        "narHash": "sha256-xI2qQ0idcp7G2KLDS36lFthc9Is4r78qnwjMPF8Byx0=",
+        "lastModified": 1798270799,
+        "narHash": "sha256-XgmmfsOBvHh/VOWP+I3Bn327SB9vQ4jiNZ5bFr/Wi3E=",
         "owner": "aduverger",
         "repo": "lumiere",
-        "rev": "dc01d111d0824f80a5b30691c42cde30acf70eff",
+        "rev": "7310d59033e6623450284f0a97a358fbab917dd2",
         "type": "github"
       },
       "original": {
@@ -18,11 +18,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "github"
       },
       "original": {
@@ -34,11 +34,11 @@
     },
     "pi": {
       "locked": {
-        "lastModified": 1797726349,
-        "narHash": "sha256-FchC4m+Tr2XRMZibY+1E4X67CbE3JbciZg45/rSbUXQ=",
+        "lastModified": 1798092897,
+        "narHash": "sha256-JgpzF28Hln7g/bJouI3uaMXrYQkw72Le8dra9cGEjRw=",
         "owner": "jadc",
         "repo": "pi",
-        "rev": "1b803f473509a2450d21f1ccd6eaee1248f894e7",
+        "rev": "d797f3a8f7b637e5a0cfcfd41dae924346b64950",
         "type": "github"
       },
       "original": {

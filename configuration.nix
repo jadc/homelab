@@ -36,6 +36,11 @@
                 };
             };
 
+            swap = {
+                enable = true;
+                size = 8 * 1024;
+            };
+
             hd-idle = {
                 enable = true;
                 spindownTime = 10 * 60;
