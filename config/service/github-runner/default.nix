@@ -3,6 +3,8 @@
 let
     name = "github-runner";
     cfg = config.homelab.service.${name};
+
+    workDir = "${name}-work/%N";
 in
 {
     options.homelab.service.${name} = with lib; {
@@ -56,8 +58,6 @@ in
     config = lib.mkIf cfg.enable {
         homelab.service.docker.enable = true;
 
-        boot.runSize = "40%";
-
         systemd.tmpfiles.rules = lib.mkIf cfg.rustCache.enable (builtins.map
             (dir: "d ${dir} 0750 ${cfg.user} ${cfg.group} -")
             [ cfg.rustCache.directory "${cfg.rustCache.directory}/cargo" "${cfg.rustCache.directory}/sccache" ]);
@@ -76,6 +76,8 @@ in
             inherit (cfg) url tokenFile count user group;
             name = config.networking.hostName;
 
+            workDir = "%C/${workDir}";
+
             # Re-register cleanly when the state directory is wiped
             replace = true;
 
@@ -92,6 +94,8 @@ in
             };
 
             serviceOverrides = {
+                CacheDirectory = workDir;
+
                 Restart = lib.mkForce "on-failure";
                 RestartSec = 30;
 
