@@ -89,6 +89,7 @@ in
                 ''}";
                 SCCACHE_DIR = "${cfg.rustCache.directory}/sccache";
                 SCCACHE_CACHE_SIZE = cfg.rustCache.size;
+                SCCACHE_SERVER_UDS = "/tmp/sccache.sock";
                 # Incremental builds are uncacheable
                 CARGO_INCREMENTAL = "0";
             };
